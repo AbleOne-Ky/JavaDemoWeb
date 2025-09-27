@@ -1,0 +1,4 @@
+com\bdqn\utils\AliyunOSSOperator.class
+com\bdqn\utils\JwtUtils.class
+com\bdqn\utils\AliyunOSSProperties.class
+com\bdqn\utils\CurrentHolder.class

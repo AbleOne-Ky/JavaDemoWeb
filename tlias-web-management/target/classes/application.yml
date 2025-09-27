@@ -1,0 +1,39 @@
+  spring:
+    application:
+      name: tlias-web-management
+
+      # 数据库连接池
+    datasource:
+      url: jdbc:mysql://192.168.100.128:3306/tlias
+      driver-class-name: com.mysql.cj.jdbc.Driver
+      username: root
+      password: 1234
+    servlet:
+      #文件上传配置
+      multipart:
+        #单个文件最大配置
+        max-file-size: 10MB
+        #多个文件上传最大设置
+        max-request-size: 100MB
+
+  mybatis:
+    # mybatis中打印sql日志
+    configuration:
+      log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    # 驼峰匿名映射(针对于实体类与sql语句 列名不相同)
+      map-underscore-to-camel-case: true
+    mapper-locations: classpath:mapper/*.xml
+
+#日志配置，级别是debug
+  logging:
+    level:
+      org.springframework.jdbc.support.JdbcTransactionManager: debug
+
+#把utils的阿里云变量名配置在application.yml中
+  aliyun:
+    oss:
+        endpoint: https://oss-cn-beijing.aliyuncs.com
+        bucketName: java-ai131
+        region: cn-beijing
+
+

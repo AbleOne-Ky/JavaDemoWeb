@@ -1,0 +1,12 @@
+com\bdqn\pojo\LoginInfo.class
+com\bdqn\pojo\JobOption.class
+com\bdqn\pojo\PageResult.class
+com\bdqn\pojo\Clazz.class
+com\bdqn\pojo\StudentOption.class
+com\bdqn\pojo\Dept.class
+com\bdqn\pojo\Result.class
+com\bdqn\pojo\Student.class
+com\bdqn\pojo\OperateLog.class
+com\bdqn\pojo\Emp.class
+com\bdqn\pojo\EmpExpr.class
+com\bdqn\pojo\EmpQueryParam.class

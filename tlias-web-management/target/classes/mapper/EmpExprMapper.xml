@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bdqn.mapper.EmpExprMapper">
+    <insert id="insertEmpExpr">
+        <!--collection对应的是要循环的对象名    item是循环别名  separator是对下一次-->
+        insert into emp_expr(emp_id, begin, end, company, job) VALUES
+        <foreach collection="empExprList" item="expr" separator=",">
+            (#{expr.empId},#{expr.begin},#{expr.end},#{expr.company},#{expr.job})
+        </foreach>
+    </insert>
+
+
+    <delete id="deleteEmpExpr" >
+        delete from emp_expr where emp_id in
+        <foreach collection="emp_ids" item="emp_id" separator="," open="(" close=")">
+            #{emp_id}
+        </foreach>
+    </delete>
+
+</mapper>

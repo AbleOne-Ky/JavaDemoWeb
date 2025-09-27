@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bdqn.mapper.StudentMapper">
+
+    <!--增加数据-->
+    <insert id="addStudent">
+        insert into student
+        (name,no,gender,phone,id_card,is_college,address,
+        degree,graduation_date,clazz_id,violation_count,violation_score,create_time,update_time)
+        values
+        (#{name},#{no},#{gender},#{phone},#{idCard},#{isCollege},#{address},
+        #{degree},#{graduationDate},#{clazzId},#{violationCount},#{violationScore},#{createTime},#{updateTime})
+    </insert>
+
+    <!--修改数据-->
+    <update id="updateStudent">
+        update student
+        <set>
+            <if test="name != null">
+                name=#{name},
+            </if>
+            <if test="no != null">
+                no=#{no},
+            </if>
+            <if test="gender != null">
+                gender=#{gender},
+            </if>
+            <if test="phone != null">
+                phone=#{phone},
+            </if>
+            <if test="idCard != null">
+                id_card=#{idCard},
+            </if>
+            <if test="isCollege != null">
+                is_college= #{isCollege},
+            </if>
+            <if test="address != null">
+                address= #{address},
+            </if>
+            <if test="degree != null">
+                degree= #{degree},
+            </if>
+            <if test="graduationDate != null">
+                graduation_date= #{graduationDate},
+            </if>
+            <if test="clazzId != null">
+                clazz_id= #{clazzId},
+            </if>
+            <if test="violationCount != null">
+                violation_count= #{violationCount},
+            </if>
+            <if test="violationScore != null">
+                violation_score= #{violationScore},
+            </if>
+        </set>
+        where id=#{id}
+    </update>
+
+    <!--查询学生的所有信息+分页+模糊查询-->
+    <select id="getStudent" resultType="com.bdqn.pojo.Student">
+        select s.*,
+        c.name as  clazzName,
+        c.master_id as cMasterId,
+        c.room as  cRoom,
+        c.begin_date as cBeginDate,
+        c.end_date as cEndDate,
+        c.subject as cSubject
+        from student s
+        left join clazz c
+        on s.clazz_id=c.id
+        <where>
+            <if test="name != null and name != ''">
+                and s.name like concat('%',#{name},'%')
+            </if>
+            <if test="degree != null">
+                and s.degree=#{degree}
+            </if>
+            <if test="clazzId != null">
+                and c.id= #{clazzId}
+            </if>
+        </where>
+        order by s.update_time desc
+    </select>
+
+    <!--批量删除-->
+    <delete id="deleteStudent">
+        delete from student where id in
+        <foreach collection="ids" item="id" separator="," open="(" close=")" index="">
+            #{id}
+        </foreach>
+    </delete>
+
+    <!--查询回显-->
+    <select id="getStudentByid" resultType="com.bdqn.pojo.Student">
+        select *,c.name className
+        from student s
+        left join clazz c
+        on s.clazz_id=c.id
+        where s.id=#{id}
+    </select>
+
+    <!--查询Echars-->
+    <select id="getStudentDegreeData" resultType="java.util.Map">
+        select count(0) value,
+        (case when degree=1 then '初中'
+        when degree=2 then '高中'
+        when degree=3 then '大专'
+        when degree=4 then '本科'
+        when degree=5 then '硕士'
+        else '其他' end) name
+        from student
+        group by degree
+    </select>
+
+    <select id="countStudentData" resultType="java.util.Map">
+        select count(0) dataList,
+        (case when c.id=1 then c.name
+        when c.id=2 then c.name
+        when c.id=3 then c.name
+        when c.id=4 then c.name
+        else '其他' end) clazzList
+        from student s,clazz c
+        where s.clazz_id=c.id
+        group by s.clazz_id
+        order by dataList desc
+    </select>
+</mapper>
